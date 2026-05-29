@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Óptica Visión Plus</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1d3557;
+  --sky:#4cc9f0;
+  --soft:#f5f7ff;
+  --white:#fff;
+  --text:#333;
+  --muted:#777;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Poppins',sans-serif;background:var(--soft);color:var(--text);min-height:100vh;}
+
+/* NAV */
+header{
+  position:fixed;top:0;width:100%;z-index:100;
+  background:rgba(255,255,255,0.92);
+  backdrop-filter:blur(12px);
+  padding:16px 56px;
+  display:flex;justify-content:space-between;align-items:center;
+  box-shadow:0 2px 20px rgba(29,53,87,0.08);
+}
+.logo{display:flex;align-items:center;gap:14px;}
+.logo-icon{width:46px;height:46px;background:var(--navy);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;}
+.logo h1{font-family:'Playfair Display',serif;color:var(--navy);font-size:22px;font-weight:700;}
+nav{display:flex;gap:8px;}
+nav a{
+  text-decoration:none;color:var(--navy);font-weight:500;font-size:14px;
+  padding:9px 20px;border-radius:25px;transition:.25s;
+}
+nav a:hover{background:var(--navy);color:white;}
+nav a.cta{background:var(--sky);color:white;font-weight:600;}
+nav a.cta:hover{background:#38b6db;}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:grid;grid-template-columns:1fr 1fr;align-items:center;
+  padding:120px 56px 80px;
+  gap:60px;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 70% at 75% 50%, rgba(76,201,240,0.12) 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero-text{}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:#e8f4fd;color:var(--sky);
+  padding:6px 16px;border-radius:25px;font-size:13px;font-weight:600;
+  margin-bottom:28px;letter-spacing:.5px;
+}
+.hero-text h2{
+  font-family:'Playfair Display',serif;
+  font-size:64px;line-height:1.05;color:var(--navy);
+  margin-bottom:24px;
+}
+.hero-text h2 em{font-style:normal;color:var(--sky);}
+.hero-text p{
+  font-size:17px;color:var(--muted);line-height:1.85;
+  max-width:480px;margin-bottom:40px;
+}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;}
+.btn{
+  padding:14px 32px;border:none;border-radius:14px;
+  cursor:pointer;font-size:15px;font-weight:600;
+  font-family:'Poppins',sans-serif;transition:.25s;
+  text-decoration:none;display:inline-block;
+}
+.btn-primary{background:var(--navy);color:white;}
+.btn-primary:hover{background:#16293f;transform:translateY(-2px);box-shadow:0 8px 24px rgba(29,53,87,0.25);}
+.btn-secondary{background:transparent;color:var(--navy);border:2px solid var(--navy);}
+.btn-secondary:hover{background:var(--navy);color:white;transform:translateY(-2px);}
+
+/* HERO VISUAL */
+.hero-visual{position:relative;display:flex;align-items:center;justify-content:center;}
+.hero-card{
+  background:white;border-radius:30px;padding:40px;
+  box-shadow:0 20px 60px rgba(29,53,87,0.12);
+  text-align:center;position:relative;z-index:1;
+  width:100%;max-width:400px;
+}
+.hero-emoji{font-size:90px;margin-bottom:16px;display:block;}
+.hero-card h3{font-family:'Playfair Display',serif;color:var(--navy);font-size:24px;margin-bottom:8px;}
+.hero-card p{color:var(--muted);font-size:14px;}
+.floating-badge{
+  position:absolute;background:white;border-radius:16px;
+  padding:12px 18px;box-shadow:0 8px 30px rgba(29,53,87,0.15);
+  font-size:13px;font-weight:600;color:var(--navy);
+  display:flex;align-items:center;gap:8px;
+}
+.floating-badge.b1{top:-10px;right:-20px;animation:float1 3s ease-in-out infinite;}
+.floating-badge.b2{bottom:20px;left:-30px;animation:float2 3.5s ease-in-out infinite;}
+@keyframes float1{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+@keyframes float2{0%,100%{transform:translateY(0);}50%{transform:translateY(8px);}}
+
+/* STATS */
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+  padding:0 56px 80px;
+}
+.stat-card{
+  background:white;border-radius:22px;padding:32px;
+  text-align:center;box-shadow:0 4px 20px rgba(29,53,87,0.06);
+  transition:.3s;
+}
+.stat-card:hover{transform:translateY(-6px);box-shadow:0 12px 40px rgba(29,53,87,0.12);}
+.stat-card .num{font-family:'Playfair Display',serif;font-size:48px;color:var(--sky);font-weight:900;}
+.stat-card .label{color:var(--muted);font-size:14px;margin-top:4px;}
+
+/* FEATURES */
+.features{padding:0 56px 100px;}
+.section-title{text-align:center;margin-bottom:56px;}
+.section-title h2{font-family:'Playfair Display',serif;font-size:44px;color:var(--navy);}
+.section-title p{color:var(--muted);font-size:16px;margin-top:10px;}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;}
+.feature-card{
+  background:white;border-radius:22px;padding:36px 28px;
+  box-shadow:0 4px 20px rgba(29,53,87,0.06);transition:.3s;
+}
+.feature-card:hover{transform:translateY(-6px);}
+.feature-icon{font-size:42px;margin-bottom:18px;}
+.feature-card h3{color:var(--navy);font-size:18px;margin-bottom:10px;font-weight:600;}
+.feature-card p{color:var(--muted);font-size:14px;line-height:1.7;}
+
+/* CONTACT BUBBLE */
+.contact-bubble{
+  position:fixed;bottom:28px;left:28px;z-index:500;
+}
+.bubble-btn{
+  width:54px;height:54px;background:var(--navy);border-radius:50%;
+  border:none;cursor:pointer;font-size:22px;
+  box-shadow:0 4px 20px rgba(29,53,87,0.35);
+  display:flex;align-items:center;justify-content:center;
+  transition:.25s;color:white;
+}
+.bubble-btn:hover{transform:scale(1.1);background:#16293f;}
+.bubble-panel{
+  position:absolute;bottom:66px;left:0;
+  background:white;border-radius:20px;padding:24px;
+  box-shadow:0 12px 40px rgba(29,53,87,0.18);
+  width:260px;
+  opacity:0;transform:translateY(10px) scale(0.95);
+  pointer-events:none;transition:.25s;transform-origin:bottom left;
+}
+.bubble-panel.open{opacity:1;transform:translateY(0) scale(1);pointer-events:all;}
+.bubble-panel h4{color:var(--navy);font-size:14px;font-weight:700;margin-bottom:14px;}
+.contact-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:13px;color:var(--text);}
+.contact-row span:first-child{font-size:18px;}
+.bubble-wa{
+  display:flex;align-items:center;gap:8px;
+  background:#25d366;color:white;border-radius:12px;
+  padding:10px 16px;font-size:13px;font-weight:600;
+  text-decoration:none;margin-top:14px;transition:.2s;
+}
+.bubble-wa:hover{background:#1daa55;}
+
+footer{text-align:center;padding:32px;color:var(--muted);font-size:13px;border-top:1px solid #e8edf5;}
+
+@media(max-width:900px){
+  header{padding:14px 20px;}
+  .hero{grid-template-columns:1fr;padding:100px 20px 60px;text-align:center;}
+  .hero-text h2{font-size:42px;}
+  .hero-text p{max-width:100%;}
+  .hero-btns{justify-content:center;}
+  .hero-visual{display:none;}
+  .stats{grid-template-columns:1fr;padding:0 20px 60px;}
+  .features{padding:0 20px 60px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">👁️</div>
+    <h1>Óptica Visión Plus</h1>
+  </div>
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="catalogo.html" class="cta">Ver Catálogo</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-badge">✨ Desde 2010 cuidando tu visión</div>
+    <h2>Tu vista,<br>nuestra <em>pasión</em></h2>
+    <p>En Óptica Visión Plus encontrarás los mejores lentes con atención personalizada, tecnología de punta y la calidad que mereces. Cuida tu salud visual con estilo.</p>
+    <div class="hero-btns">
+      <a href="catalogo.html" class="btn btn-primary">Explorar Catálogo</a>
+      <a href="#features" class="btn btn-secondary">Conocer más</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card">
+      <span class="hero-emoji">👓</span>
+      <h3>Colección 2026</h3>
+      <p>Más de 50 modelos disponibles</p>
+    </div>
+    <div class="floating-badge b1">🌟 Calidad garantizada</div>
+    <div class="floating-badge b2">🚚 Envío a domicilio</div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat-card">
+    <div class="num">15+</div>
+    <div class="label">Años de experiencia</div>
+  </div>
+  <div class="stat-card">
+    <div class="num">50+</div>
+    <div class="label">Modelos disponibles</div>
+  </div>
+  <div class="stat-card">
+    <div class="num">5K+</div>
+    <div class="label">Clientes satisfechos</div>
+  </div>
+</div>
+
+<section class="features" id="features">
+  <div class="section-title">
+    <h2>¿Por qué elegirnos?</h2>
+    <p>Calidad, estilo y atención personalizada en cada visita</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🔬</div>
+      <h3>Examen visual gratuito</h3>
+      <p>Realizamos tu examen de la vista sin costo para recomendarte los lentes ideales.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🛡️</div>
+      <h3>Garantía de por vida</h3>
+      <p>Todos nuestros armazones incluyen garantía contra defectos de fabricación.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🎨</div>
+      <h3>Variedad de estilos</h3>
+      <p>Desde clásico hasta contemporáneo, tenemos el modelo que va con tu personalidad.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">⚡</div>
+      <h3>Entrega rápida</h3>
+      <p>Tus lentes listos en 24–48 horas para que no esperes más de lo necesario.</p>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Óptica Visión Plus | Cuida tu vista con estilo</footer>
+
+<!-- BURBUJA DE CONTACTO -->
+<div class="contact-bubble">
+  <div class="bubble-panel" id="bubblePanel">
+    <h4>📞 Contáctanos</h4>
+    <div class="contact-row"><span>📱</span><span>442-000-0000</span></div>
+    <div class="contact-row"><span>✉️</span><span>contacto@optica.com</span></div>
+    <div class="contact-row"><span>📍</span><span>Querétaro, Qro.</span></div>
+    <a class="bubble-wa" href="https://wa.me/524421111111" target="_blank">💬 WhatsApp</a>
+  </div>
+  <button class="bubble-btn" onclick="toggleBubble()" title="Ayuda / Contacto">💬</button>
+</div>
+
+<script>
+function toggleBubble(){
+  document.getElementById('bubblePanel').classList.toggle('open');
+}
+document.addEventListener('click',function(e){
+  const bubble = document.querySelector('.contact-bubble');
+  if(!bubble.contains(e.target)) document.getElementById('bubblePanel').classList.remove('open');
+});
+</script>
+</body>
+</html>
